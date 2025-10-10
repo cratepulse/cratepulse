@@ -1,0 +1,30 @@
+[package]
+name = "cratepulse"
+version = "0.0.1"
+edition = "2021"
+authors = ["Magenta Qin <magenta2127@gmail.com>"]
+description = "Rust SDK for libpulse - devtools monitoring and observability"
+repository = "https://github.com/libpulse/sdks"
+homepage = "https://github.com/libpulse/sdks"
+documentation = "https://docs.rs/cratepulse"
+license = "MIT OR Apache-2.0"
+keywords = ["monitoring", "observability", "devtools", "metrics", "tracing"]
+categories = ["development-tools", "development-tools::profiling"]
+readme = "README.md"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.11", features = ["json"], optional = true }
+tokio = { version = "1.0", features = ["full"], optional = true }
+
+[features]
+default = ["async"]
+async = ["reqwest", "tokio"]
+
+[dev-dependencies]
+tokio = { version = "1.0", features = ["full", "test-util"] }
+
+[[example]]
+name = "basic_usage"
+path = "examples/basic_usage.rs"
